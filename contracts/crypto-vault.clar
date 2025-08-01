@@ -302,3 +302,30 @@
     (ok (map-set collateral-prices { asset: asset } { price: new-price }))
   )
 )
+
+;; READ-ONLY DATA ACCESS INTERFACE
+
+;; Comprehensive loan information retrieval
+(define-read-only (get-loan-details (loan-id uint))
+  (map-get? loans { loan-id: loan-id })
+)
+
+;; User portfolio analysis
+(define-read-only (get-user-loans (user principal))
+  (map-get? user-loans { user: user })
+)
+
+;; Platform health and performance metrics
+(define-read-only (get-platform-stats)
+  {
+    total-btc-locked: (var-get total-btc-locked),
+    total-loans-issued: (var-get total-loans-issued),
+    minimum-collateral-ratio: (var-get minimum-collateral-ratio),
+    liquidation-threshold: (var-get liquidation-threshold),
+  }
+)
+
+;; Supported asset registry
+(define-read-only (get-valid-assets)
+  VALID-ASSETS
+)
